@@ -1,45 +1,53 @@
-# Verteilerplatine v0.8
+# Power and CAN Distribution Board v0.8
 
-**Entwurf, noch nicht gebaut oder getestet.** Die Platine verteilt Akkustrom und CAN an zwölf Motoren und trägt den NUCLEO-G431KB für Fußsensoren und Akkumessung.
+**Draft, not built or tested yet.** The board distributes battery power and CAN to twelve motors. It also carries the NUCLEO-G431KB, which reads the foot sensors and measures the battery voltage.
 
-![Platine von oben](doku/platine_v0.8.png)
+![Top view of the board](doku/platine_v0.8.png)
 
-## Eckdaten
-- 100 × 136 mm, 4 Lagen, 1,6 mm
-- Kupfer außen 2 oz (1 oz ist vertretbar), **innen 1 oz**, nicht die üblichen 0,5 oz
-- 6S-LiPo, höchstens 25,2 V, Hauptsicherung 40 A und Not-Aus liegen außerhalb der Platine
-- Zwölf Motorabgänge, je 15 A Mini-Flachsicherung
-- Zwei CAN-Busse: A für M7 bis M12, B für M1 bis M6. JP1 und JP2 gesteckt ergeben einen gemeinsamen Bus.
-- JP3 bis JP6 schalten die 120-Ω-Abschlüsse zu
+## Key data
+- 100 × 136 mm, 4 layers, 1.6 mm
+- Outer copper 2 oz (1 oz is acceptable), **inner copper 1 oz**, not the usual 0.5 oz
+- 6S LiPo, 25.2 V maximum. The 40 A main fuse and the emergency stop are not on the board.
+- Twelve motor outputs, each with a 15 A mini blade fuse
+- Two CAN buses: A for M7 to M12, B for M1 to M6. Fitting both JP1 and JP2 joins them into one bus.
+- JP3 to JP6 connect the 120 Ω termination resistors
 
-## Stecker
-| Stecker | Belegung ab Pin 1 (eckiges Lötpad) |
+## Connectors
+| Connector | Pinout starting at pin 1 (square pad) |
 |---|---|
-| J1 bis J12, XT30 | Minus, Plus |
-| J101 bis J112, JST XA | CAN-H, CAN-L |
-| J17, J18, Schraubklemme | CANable für Bus A und B |
-| J19 bis J22, JST XH | 3,3 V, Signal, GND (Fußsensor 1 bis 4) |
-| J15, JST XH | 5 V, Daten, GND (LED-Augen, vorerst nicht einlöten) |
-| J16, JST XH | 5 V, geschaltetes Minus (Lüfter) |
-| J23, JST XH | 3,3 V, GND, SDA, SCL |
-| J24, Stiftleiste | 3,3 V, GND, TX, RX, D2 |
-| J25, Stiftleiste 2 × 4 | D10, D6, D12, D13, A4, A5, 3,3 V, GND |
+| J1 to J12, XT30 | Minus, plus |
+| J101 to J112, JST XA | CAN-H, CAN-L |
+| J17, J18, screw terminal | CANable for bus A and bus B |
+| J19 to J22, JST XH | 3.3 V, signal, GND (foot sensors 1 to 4) |
+| J15, JST XH | 5 V, data, GND (LED eyes, do not fit for now) |
+| J16, JST XH | 5 V, switched minus (fan) |
+| J23, JST XH | 3.3 V, GND, SDA, SCL |
+| J24, pin header | 3.3 V, GND, TX, RX, D2 |
+| J25, 2 × 4 pin header | D10, D6, D12, D13, A4, A5, 3.3 V, GND |
 
-**Achtung:** J15 führt 5 V und hat dieselbe Bauform wie die Fußsensor-Stecker. An J23, J24 und J25 nur 3,3-V-Signale anschließen.
+**Warning:** J15 carries 5 V and uses the same type of connector as the foot sensors. Connect only 3.3 V signals to J23, J24 and J25.
 
-## Bestellen bei JLCPCB
-1. `fertigung/Gerber_v0.8.zip` hochladen, 4 Lagen, Innenkupfer 1 oz
-2. Bestückung oben, dann BOM und CPL hochladen
-3. In der Vorschau prüfen: Pin 1 von U1, Q1, D17 und D18 muss oben links sein. Die Drehung ist im CPL schon korrigiert.
+## Fuses
+| Fuse | Type |
+|---|---|
+| F1 to F12, motors | 15 A mini blade fuse in a Keystone 3568 holder. Use 5 A for the first tests. |
+| Main fuse, in the battery cable | 40 A, at least 32 V DC, before the emergency stop |
+| Jetson branch, in the cable | 5 A, branches off before the emergency stop |
+| F13, F14 | SMD, fitted by the manufacturer |
 
-## Vor der ersten Bestellung
-- [ ] ERC in KiCad mit v0.8 (v0.6 hatte 0 Fehler)
-- [ ] Bestückungsplan mit 100 % drucken und echte Bauteile auflegen
-- [ ] Sicherungshalter Keystone 3568: 15 A dauerhaft, höchstens 20 mm hoch
-- [ ] Aderbelegung der Motorkabel: CAN-H und CAN-L
+## Ordering from JLCPCB
+1. Upload `fertigung/Gerber_v0.8.zip`, then select 4 layers and 1 oz inner copper.
+2. Select assembly on the top side, then upload the BOM and CPL files.
+3. Check the preview: pin 1 of U1, Q1, D17 and D18 must be at the top left when the two board cutouts are on the left. The CPL file already contains the corrected rotation.
 
-## Erste Inbetriebnahme
-- [ ] Ohne Motoren und Jetson auf Kurzschluss zwischen Plus und Minus messen
-- [ ] Labornetzteil mit 24 V und 0,5 A Strombegrenzung, 5 V am Wandler messen
-- [ ] Einen Motor anschließen und testen, dann die weiteren
-- [ ] Unter Last die Temperatur an M10, M3 und M9 messen
+## Before the first order
+- [x] ERC in KiCad with v0.8: 0 errors, 25 harmless warnings
+- [ ] Print the assembly plan at 100 % and place real parts on it
+- [ ] Keystone 3568 fuse holder: 15 A continuous, 20 mm maximum height
+- [ ] Motor cable wiring: identify CAN-H and CAN-L
+
+## First power-up
+- [ ] With no motors or Jetson connected, check for a short between plus and minus
+- [ ] Use a lab power supply at 24 V with a 0.5 A current limit, then measure 5 V at the converter
+- [ ] Connect and test one motor, then add the others
+- [ ] Measure the temperature at M10, M3 and M9 under load

@@ -1,6 +1,7 @@
-# KiCad: persoenliche und temporaere Dateien
+# KiCad: personal and temporary files
 *.kicad_prl
 *-backups/
+.history/
 *.kicad_*-bak
 *.bak
 *.lck

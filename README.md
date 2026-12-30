@@ -1,22 +1,22 @@
 # Pluto PCBs
 
-Platinen für den Roboterhund Pluto von WGG Robotics (Willibald-Gluck-Gymnasium Neumarkt).
+Circuit boards for the robot dog Pluto by WGG Robotics, the student robotics team of Willibald-Gluck-Gymnasium in Neumarkt, Germany.
 
-| Platine | Stand | Status |
+| Board | Version | Status |
 |---|---|---|
-| [Verteilerplatine](verteilerplatine/) | v0.8 | Entwurf, noch nicht gebaut oder getestet |
+| [Power and CAN distribution board](verteilerplatine/) | v0.8 | Draft, not built or tested yet |
 
-## Ordner je Platine
-- `kicad/`: Quelldateien, hier wird gearbeitet
-- `fertigung/`: Gerber, Stückliste und Positionsdaten für den Hersteller
-- `doku/`: Schaltplan, Bestückungsplan 1:1 und Stückliste
+## Folders for each board
+- `kicad/`: source files, this is where we work
+- `fertigung/` (manufacturing): Gerber files, bill of materials and placement data for the manufacturer
+- `doku/` (documentation): schematic, 1:1 assembly plan and parts list, currently in German
 
-## So arbeiten wir
-1. Vor dem Bearbeiten den neuesten Stand holen (`git pull`).
-2. Immer nur eine Person bearbeitet gleichzeitig dieselbe Platine. KiCad-Dateien lassen sich schlecht zusammenführen.
-3. Vor jedem Commit ERC im Schaltplan und DRC in der Platine laufen lassen.
-4. Bei jeder Änderung an der Platine die Versionsnummer erhöhen und die Dateien in `fertigung/` und `doku/` neu erzeugen.
-5. Den bestellten Stand als Tag markieren, zum Beispiel `verteiler-v0.8`.
+## How we work
+1. Get the latest version before you start editing (`git pull`).
+2. Only one person edits a board at a time. KiCad files are hard to merge.
+3. Run ERC in the schematic and DRC in the board editor before every commit.
+4. Whenever a board changes, increase the version number and regenerate the files in `fertigung/` and `doku/`.
+5. Tag the version that was ordered, for example `verteiler-v0.8`.
 
-## Lizenz
-Apache License 2.0, siehe [LICENSE](LICENSE).
+## License
+Apache License 2.0, see [LICENSE](LICENSE).

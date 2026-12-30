@@ -1,0 +1,10 @@
+# KiCad: persoenliche und temporaere Dateien
+*.kicad_prl
+*-backups/
+*.kicad_*-bak
+*.bak
+*.lck
+~*
+_autosave-*
+fp-info-cache
+*.rpt

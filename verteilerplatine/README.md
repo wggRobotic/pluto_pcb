@@ -4,6 +4,8 @@
 
 ![Top view of the board](doku/platine_v0.8.png)
 
+**Parts to buy:** see [PARTS.md](PARTS.md).
+
 ## Key data
 - 100 × 136 mm, 4 layers, 1.6 mm
 - Outer copper 2 oz (1 oz is acceptable), **inner copper 1 oz**, not the usual 0.5 oz

@@ -1,0 +1,50 @@
+# Parts list for the power and CAN distribution board v0.8
+
+The 62 SMD parts are fitted by the manufacturer, see `fertigung/BOM_JLCPCB_v0.8.csv`. This list covers everything you buy and solder yourself. "Buy" is enough for one board plus spares.
+
+## On the board
+| Ref | Part | Per board | Buy |
+|---|---|---|---|
+| J1 to J12 | AMASS XT30PW-F, right-angle PCB socket | 12 | 14 |
+| F1 to F12 | Keystone 3568, mini blade fuse holder | 12 | 14 |
+| F1 to F12 | Mini blade fuse 15 A, at least 32 V | 12 | 20 |
+| F1 to F12 | Mini blade fuse 5 A, for first tests | 12 | 12 |
+| J101 to J112 | JST B02B-XASK-1, XA 2-pin header | 12 | 14 |
+| J19 to J22 | JST B3B-XH-A, XH 3-pin header | 4 | 5 |
+| J16 | JST B2B-XH-A, XH 2-pin header | 1 | 2 |
+| J23 | JST B4B-XH-A, XH 4-pin header | 1 | 2 |
+| J17, J18 | 3-pin screw terminal, 2.54 mm pitch, e.g. Phoenix MPT 0,5/3-2,54 | 2 | 2 |
+| C1 to C4 | 470 µF, 50 V, low ESR, 12.5 mm diameter, 5 mm lead spacing, 20 mm maximum height | 4 | 5 |
+| C5 | 100 µF, at least 16 V, 6.3 mm diameter, 2.5 mm lead spacing, 11 mm maximum height | 1 | 2 |
+| J14 | Pololu D36V6F5, 5 V converter, solder it directly without a socket | 1 | 2 |
+| U2, U3 | Female header 1 × 15, 2.54 mm | 2 | 2 |
+| U2, U3 | NUCLEO-G431KB | 1 | 1 |
+| JP1 to JP6, J24, J25 | Male pin header, 2.54 mm: 6 × (1 × 2), 1 × 5, 2 × 4 | 25 pins | 1 strip 1 × 40 |
+| JP1 to JP6 | Jumper caps, 2.54 mm | up to 6 | 10 |
+
+Do not fit J15 (LED eyes, JST B3B-XH-A) for now.
+
+## Cables and mating connectors
+| For | Part | Quantity |
+|---|---|---|
+| J1 to J12 | XT30 plug (male) for cable | 12 |
+| J101 to J112 | JST XAP-02V-1 housing | 12, plus spares |
+| J101 to J112 | JST XA crimp contacts, matching the wire gauge | 24, plus spares |
+| J19 to J22 | JST XHP-3 housing | 4 |
+| J16, J23 | JST XHP-2 and XHP-4 housing | 1 each |
+| J16, J19 to J23 | JST XH crimp contacts, matching the wire gauge | 18, plus spares |
+| J13 | 10 AWG silicone cable, red and black, with XT60 connector | 1 pair |
+| Mounting | M3 screws | 9 |
+
+## Outside the board
+| Part | Quantity |
+|---|---|
+| 40 A main fuse with cable holder, at least 32 V DC | 1 |
+| 5 A fuse with cable holder for the Jetson branch | 1 |
+| Emergency stop with contactor or load relay, for 24 V **DC** and at least 40 A | 1 |
+| Precharge resistor 47 Ω, 5 W, with push button | 1 |
+| Matek BEC12S-PRO, set to 12 V, for the Jetson | 1 |
+| CANable V2.0 Pro | 1 |
+
+## Check before buying in quantity
+Buy one Keystone 3568 and one XT30PW-F first and place them on the 1:1 assembly plan.

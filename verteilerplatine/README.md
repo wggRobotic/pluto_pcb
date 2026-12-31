@@ -23,7 +23,7 @@ The battery cable is soldered to J13. From there, a full inner copper layer carr
 
 Four 470 µF capacitors buffer the current peaks of the motors. Two TVS diodes (D13, D14) limit voltage spikes, for example when the motors brake.
 
-**Precharge:** connecting the battery directly to empty capacitors causes a spark and a high inrush current. Charge them through the external 47 Ω resistor first, then switch on.
+**Precharge:** connecting the battery directly to empty capacitors causes a spark and a high inrush current. The [emergency stop circuit](../notaus/) charges them through a resistor first, then switches on.
 
 ### Emergency stop
 The emergency stop is outside the board and cuts its complete battery supply: motors, 5 V converter, fan and LED eyes. The Jetson branches off before it and keeps running. The NUCLEO also keeps running, because it is powered from the Jetson over USB.
@@ -99,7 +99,7 @@ Leave the 120 Ω termination off in the CANable and in all motors. With the powe
 | F13, F14 | SMD, fitted by the manufacturer |
 
 ## Mechanical notes
-- Nine M3 mounting holes. The outline and holes match the body tray `Pluto_Akku_Platinen_Wanne_v3`.
+- Nine M3 mounting holes. The outline and holes match the body tray `interior_tray_v4` in the [pluto_cad](https://github.com/wggRobotic/pluto_cad) repository, folder `Interior`.
 - The two cutouts on the left leave room for the pillars that hold the Jetson.
 - Parts can be up to 20 mm high. Below the Jetson carriers, the limit is 11 mm. This affects the 5 V module, C5, J16 to J22 and the CAN jumpers JP5 and JP6.
 - The USB port of the NUCLEO faces right, away from the cutouts.

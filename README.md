@@ -5,11 +5,12 @@ Circuit boards for the robot dog Pluto by WGG Robotics, the student robotics tea
 | Board | Version | Status |
 |---|---|---|
 | [Power and CAN distribution board](verteilerplatine/) | v0.8 | Draft, not built or tested yet |
+| [Battery connection and emergency stop](notaus/) | v0.1 | Draft, not built or tested yet |
 
 ## Folders for each board
 - `kicad/`: source files, this is where we work
 - `fertigung/` (manufacturing): Gerber files, bill of materials and placement data for the manufacturer
-- `doku/` (documentation): schematic, 1:1 assembly plan and parts list, currently in German
+- `doku/` (documentation): schematic, 1:1 assembly plan and parts list, German for the distribution board, English for the emergency stop
 
 ## How we work
 1. Get the latest version before you start editing (`git pull`).

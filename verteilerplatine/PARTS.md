@@ -39,10 +39,7 @@ Do not fit J15 (LED eyes, JST B3B-XH-A) for now.
 ## Outside the board
 | Part | Quantity |
 |---|---|
-| 40 A main fuse with cable holder, at least 32 V DC | 1 |
-| 5 A fuse with cable holder for the Jetson branch | 1 |
-| Emergency stop with contactor or load relay, for 24 V **DC** and at least 40 A | 1 |
-| Precharge resistor 47 Ω, 5 W, with push button | 1 |
+| Main fuse, Jetson fuse, emergency stop and precharge: see [notaus/PARTS.md](../notaus/PARTS.md) | 1 set |
 | Matek BEC12S-PRO, set to 12 V, for the Jetson | 1 |
 | CANable V2.0 Pro | 1 |
 

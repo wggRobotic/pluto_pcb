@@ -4,7 +4,7 @@ Circuit boards for the robot dog Pluto by WGG Robotics, the student robotics tea
 
 | Board | Version | Status |
 |---|---|---|
-| [Power and CAN distribution board](verteilerplatine/) | v0.8 | Draft, not built or tested yet |
+| [Power and CAN distribution board](verteilerplatine/) | v0.10 | Draft, not built or tested yet |
 | [Battery connection and emergency stop](notaus/) | v0.1 | Draft, not built or tested yet |
 
 ## Folders for each board
@@ -17,7 +17,7 @@ Circuit boards for the robot dog Pluto by WGG Robotics, the student robotics tea
 2. Only one person edits a board at a time. KiCad files are hard to merge.
 3. Run ERC in the schematic and DRC in the board editor before every commit.
 4. Whenever a board changes, increase the version number and regenerate the files in `fertigung/` and `doku/`.
-5. Tag the version that was ordered, for example `verteiler-v0.8`.
+5. Tag the version that was ordered, for example `verteiler-v0.10`.
 
 ## License
 Apache License 2.0, see [LICENSE](LICENSE).

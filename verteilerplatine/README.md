@@ -1,4 +1,4 @@
-# Power and CAN Distribution Board v0.8
+# Power and CAN Distribution Board v0.10
 
 **Draft, not built or tested yet.**
 
@@ -10,7 +10,7 @@ This board is the electrical centre of the robot dog Pluto. It sits next to the 
 
 The Jetson controls the motors directly over CAN. The microcontroller is not involved in motor control, so the motors can be tested without it.
 
-![Top view of the board](doku/platine_v0.8.png)
+![Top view of the board](doku/platine_v0.10.png)
 
 **Parts to buy:** see [PARTS.md](PARTS.md).
 
@@ -19,11 +19,11 @@ The Jetson controls the motors directly over CAN. The microcontroller is not inv
 ![Overview of power, CAN, USB and sensor connections](doku/overview.svg)
 
 ### Motor power
-The battery cable is soldered to J13. From there, a full inner copper layer carries the motor voltage to the fuses F1 to F12. Each fuse feeds one XT30 connector. A green LED next to each fuse shows that voltage is present behind it. If the red LED D15 is on but one green LED stays dark, check that motor's fuse first.
+The power cables are screwed to two M4 terminals: J13 (+) comes from the power switch, J26 (−) from the battery minus. From there, a full inner copper layer carries the motor voltage to the fuses F1 to F12. Each fuse feeds one XT30 connector. A green LED next to each fuse shows that voltage is present behind it. If the red LED D15 is on but one green LED stays dark, check that motor's fuse first.
 
 Four 470 µF capacitors buffer the current peaks of the motors. Two TVS diodes (D13, D14) limit voltage spikes, for example when the motors brake.
 
-**Precharge:** connecting the battery directly to empty capacitors causes a spark and a high inrush current. The [emergency stop circuit](../notaus/) charges them through a resistor first, then switches on.
+**Precharge:** connecting the battery directly to empty capacitors causes a spark and a high inrush current. The [electronic power switch](../notaus/mosfet_switch/) raises the voltage slowly, in about 0.05 to 0.3 s. Never connect the battery directly to J13.
 
 ### Emergency stop
 The emergency stop is outside the board and cuts its complete battery supply: motors, 5 V converter, fan and LED eyes. The Jetson branches off before it and keeps running. The NUCLEO also keeps running, because it is powered from the Jetson over USB.
@@ -80,6 +80,8 @@ A Pololu D36V6F5 module makes 5 V with up to 600 mA for the fan and LED eyes. Q1
 | Free | D2 | PA12 | J24 |
 | Free | D10, D6, D12, D13, A4, A5 | PA11, PB6, PB4, PB3, PA5, PA6 | J25 |
 
+**Solder bridges on the NUCLEO:** SB2 and SB3 are closed by default. They join A4 to D4 (SDA) and A5 to D5 (SCL). Open both if you use A4 or A5 on J25, for example for the status signals of the [power switch](../notaus/mosfet_switch/). Otherwise the pull-up resistors R30 and R31 falsify the measurement. I2C on J23 still works with both bridges open.
+
 PA11 and PA12 can also be used as CAN RX and TX. With an external 3.3 V CAN transceiver, the NUCLEO could listen on the motor bus later.
 
 ## CAN jumper settings
@@ -95,7 +97,7 @@ Leave the 120 Ω termination off in the CANable and in all motors. With the powe
 |---|---|
 | F1 to F12, motors | 15 A mini blade fuse in a Keystone 3568 holder. Use 5 A for the first tests. |
 | Main fuse, in the battery cable | 40 A, at least 32 V DC, before the emergency stop |
-| Jetson branch, in the cable | 5 A, branches off before the emergency stop |
+| Jetson branch | 5 A, soldered on the [power switch](../notaus/mosfet_switch/) (F4), not switched by the emergency stop |
 | F13, F14 | SMD, fitted by the manufacturer |
 
 ## Mechanical notes
@@ -115,15 +117,18 @@ Leave the 120 Ω termination off in the CANable and in all motors. With the powe
 The motor outputs use both outer layers. At their narrowest point they are 3.4 mm wide on each side (M10). The estimated temperature rise at a constant 15 A is about 6 °C with 2 oz copper and 18 °C with 1 oz (IPC-2221). This has not been measured yet.
 
 ## Ordering from JLCPCB
-1. Upload `fertigung/Gerber_v0.8.zip`, then select 4 layers and 1 oz inner copper.
+1. Upload `fertigung/Gerber_v0.10.zip`, then select 4 layers and 1 oz inner copper.
 2. Select assembly on the top side, then upload the BOM and CPL files.
 3. Check the preview: pin 1 of U1, Q1, D17 and D18 must be at the top left when the two board cutouts are on the left. The CPL file already contains the corrected rotation.
 
 ## Before the first order
 - [x] ERC in KiCad with v0.8: 0 errors, 25 harmless warnings
+- [ ] ERC in KiCad with v0.10 (only the power input changed)
+- [ ] Power terminals J13 and J26 (XFCN T44008, 50 A): ring lugs M4 for 4 to 6 mm², screw M4 × 6 with spring washer, about 0.8 Nm (our estimate). The screw must not touch the board, see [power switch](../notaus/mosfet_switch/#power-terminals). **Check the polarity before the first power-up.** Cover J13 with an insulating cap. The lugs of J13 and J26 must not touch
 - [ ] Print the assembly plan at 100 % and place real parts on it
 - [ ] Keystone 3568 fuse holder: 15 A continuous, 20 mm maximum height
 - [ ] Motor cable wiring: identify CAN-H and CAN-L
+- [ ] CAN cables to the motors: estimated from the CAD, 0.15 to 0.2 m to the abduction motors and 0.3 to 0.4 m to the hip and knee motors. The usual limit for a stub at 1 Mbit/s is 0.3 m. In a simulation, stubs up to 0.5 m still settled in time. Keep every cable below 0.5 m, twist CAN-H and CAN-L, and check the error counters. The motors are set to 500 kbit/s by default.
 
 ## First power-up
 - [ ] With no motors or Jetson connected, check for a short between plus and minus

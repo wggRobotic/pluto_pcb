@@ -1,0 +1,46 @@
+﻿Anzahl;Bezeichner;Wert;Footprint;Hinweis
+12;F10 F11 F12 F7 F8 F9 F4 F5 F6 F1 F2 F3;15 A;Fuse:Fuseholder_Blade_Mini_Keystone_3568;"Mini-Flachsicherung mit Halter; Halter auf 15 A Dauer und Bauhöhe prüfen"
+12;J10 J11 J12 J7 J8 J9 J4 J5 J6 J1 J2 J3;Motor Stromstecker;Connector_AMASS:AMASS_XT30PW-F_1x02_P2.50mm_Horizontal;XT30PW-F (Buchse), Pin 1 = Minus, Pin 2 = Plus
+12;J110 J111 J112 J107 J108 J109 J104 J105 J106 J101 J102 J103;Motor CANstecker;Connector_JST:JST_XA_B02B-XASK-1_1x02_P2.50mm_Vertical;JST XA, rastend, Pin 1 = CAN_H, Pin 2 = CAN_L
+12;R10 R11 R12 R7 R8 R9 R4 R5 R6 R1 R2 R3;10k;Resistor_SMD:R_0805_2012Metric;Vorwiderstand Kontroll-LED
+12;D10 D11 D12 D7 D8 D9 D4 D5 D6 D1 D2 D3;grün;LED_SMD:LED_0805_2012Metric;leuchtet, wenn Sicherung in Ordnung und Motorstrom an
+1;J13;VMOT +;Pluto:XFCN_T44008_M4;M4-Klemme XFCN T44008, 50 A, vom Leistungsschalter
+1;J26;GND -;Pluto:XFCN_T44008_M4;M4-Klemme XFCN T44008, 50 A, vom Akku-Minus
+4;C1 C2 C3 C4;470u 50V;Capacitor_THT:CP_Radial_D12.5mm_P5.00mm;low ESR, 105 °C, höchstens 20 mm hoch
+2;D13 D14;SMCJ30A;Diode_SMD:D_SMC;unidirektional, Kathode (Ring) an VMOT
+1;R13;10k;Resistor_SMD:R_0805_2012Metric;Vorwiderstand
+1;D15;rot;LED_SMD:LED_0805_2012Metric;Motorspannung liegt an
+1;F13;1 A;Fuse:Fuse_1206_3216Metric;flink, mindestens 32 V
+1;J14;Pololu D36V6F5;Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical;Modul 5 V 600 mA, Eingang bis 50 V, Reihenfolge SHDN VIN GND VOUT, SHDN offen
+1;C5;100u 16V;Capacitor_THT:CP_Radial_D6.3mm_P2.50mm;
+1;J15;LED-Augen (WS2812B);Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;
+1;U1;74AHCT1G125;Package_TO_SOT_SMD:SOT-23-5;Pegelwandler 3,3 V auf 5 V
+1;R14;330;Resistor_SMD:R_0805_2012Metric;nahe am Treiber
+1;R15;0;Resistor_SMD:R_0805_2012Metric;Treiber dauerhaft aktiv
+1;C6;100n;Capacitor_SMD:C_0805_2012Metric;an U1
+1;Q1;AO3400A;Package_TO_SOT_SMD:SOT-23;
+1;R16;100;Resistor_SMD:R_0805_2012Metric;
+1;R17;100k;Resistor_SMD:R_0805_2012Metric;Lüfter beim Start aus
+1;D16;SS14;Diode_SMD:D_SMA;Freilaufdiode, Ring an +5V
+1;J16;Lüfter 5 V;Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;
+2;J17 J18;CANable Stecker;TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-3-2.54_1x03_P2.54mm_Horizontal;H, L und Masse anschließen
+2;D17 D18;NUP2105L;Package_TO_SOT_SMD:SOT-23;ESD-Schutz, direkt am CAN-Anschluss
+1;JP1;Brücke H;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Steckbrücke
+1;JP2;Brücke L;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;Steckbrücke
+4;JP3 JP4 JP5 JP6;Steckbrücke 2-polig;Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical;
+4;R18 R19 R20 R21;120;Resistor_SMD:R_1206_3216Metric;
+1;U2;NUCLEO CN3;Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical;Buchsenleiste 1x15 für NUCLEO-G431KB
+1;U3;NUCLEO CN4;Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical;Buchsenleiste 1x15 für NUCLEO-G431KB
+1;F14;125 mA;Fuse:Fuse_1206_3216Metric;selbstrückstellend, schützt den NUCLEO bei Kabelschluss
+1;C7;10u;Capacitor_SMD:C_0805_2012Metric;
+1;J23;I2C (IMU, Reserve);Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;
+2;R30 R31;4k7;Resistor_SMD:R_0805_2012Metric;I2C-Pullup
+1;J24;Reserve;Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical;UART und D2
+1;J25;Freie Pins;Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical;D10 D6 D12 D13 A4 A5 3V3 GND, nur 3,3 V
+1;R22;100k;Resistor_SMD:R_0805_2012Metric;Teiler 11:1
+1;R23;10k;Resistor_SMD:R_0805_2012Metric;25,2 V ergeben 2,29 V
+1;C8;100n;Capacitor_SMD:C_0805_2012Metric;
+4;J19 J20 J21 J22;Fußsensor Stecker;Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;
+4;D19 D20 D21 D22;PESD5V0S1BL;Diode_SMD:D_SOD-882;ESD-Schutz, direkt am Stecker
+4;R24 R25 R26 R27;1k;Resistor_SMD:R_0805_2012Metric;Filter 16 kHz
+4;C9 C10 C11 C12;10n;Capacitor_SMD:C_0805_2012Metric;Filter, nahe am NUCLEO

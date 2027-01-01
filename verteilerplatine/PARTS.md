@@ -1,6 +1,6 @@
-# Parts list for the power and CAN distribution board v0.8
+# Parts list for the power and CAN distribution board v0.10
 
-The 62 SMD parts are fitted by the manufacturer, see `fertigung/BOM_JLCPCB_v0.8.csv`. This list covers everything you buy and solder yourself. "Buy" is enough for one board plus spares.
+The 62 SMD parts and the two M4 terminals J13 and J26 (C481445) are fitted by the manufacturer, see `fertigung/BOM_JLCPCB_v0.10.csv`. This list covers everything you buy and solder yourself. "Buy" is enough for one board plus spares.
 
 ## On the board
 | Ref | Part | Per board | Buy |
@@ -33,13 +33,13 @@ Do not fit J15 (LED eyes, JST B3B-XH-A) for now.
 | J19 to J22 | JST XHP-3 housing | 4 |
 | J16, J23 | JST XHP-2 and XHP-4 housing | 1 each |
 | J16, J19 to J23 | JST XH crimp contacts, matching the wire gauge | 18, plus spares |
-| J13 | 10 AWG silicone cable, red and black, with XT60 connector | 1 pair |
+| J13, J26 | 10 AWG silicone cable with M4 ring lugs (4 to 6 mm²) and two M4 × 6 screws with spring washers: J13 red to J2 of the power switch, J26 black to battery minus | 1 pair |
 | Mounting | M3 screws | 9 |
 
 ## Outside the board
 | Part | Quantity |
 |---|---|
-| Main fuse, Jetson fuse, emergency stop and precharge: see [notaus/PARTS.md](../notaus/PARTS.md) | 1 set |
+| Main fuse, power switch, emergency stop, USB isolator and TVS diode: see [mosfet_switch/PARTS.md](../notaus/mosfet_switch/PARTS.md) | 1 set |
 | Matek BEC12S-PRO, set to 12 V, for the Jetson | 1 |
 | CANable V2.0 Pro | 1 |
 

@@ -105,7 +105,7 @@ Leave the 120 Ω termination off in the CANable and in all motors. With the powe
 ## Fuses
 | Fuse | Type |
 |---|---|
-| F1 to F12, motors | 15 A mini blade fuse in a Keystone 3568 holder. Use 5 A for the first tests. |
+| F1 to F12, motors | 15 A mini blade fuse in an XFCN XF-508P-B-B holder. The Keystone 3568 fits the same holes. Use 5 A for the first tests. |
 | Main fuse, in the battery cable | 40 A, at least 32 V DC, before the emergency stop |
 | Jetson branch | 5 A, soldered on the [power switch](../notaus/mosfet_switch/) (F4), not switched by the emergency stop |
 | F13, F14 | SMD, fitted by the manufacturer |
@@ -134,10 +134,11 @@ The motor outputs use both outer layers. At their narrowest point they are 3.4 m
 ## Before the first order
 - [x] ERC in KiCad with v0.10 (2027-01-01): 0 errors, 25 harmless warnings
 - [x] DRC in KiCad with v0.10 (2027-01-01): 0 errors, 0 unconnected pads, 129 harmless warnings about libraries and silkscreen
+- [ ] Run the DRC once more: the 48 fuse holder holes were enlarged from 1.78 to 1.9 mm after that check. The copper did not change
 - [ ] Power terminals J13 and J26 (XFCN T44008, 50 A): ring lugs M4 for 4 to 6 mm², screw M4 × 6 with spring washer, about 0.8 Nm (our estimate). The screw must not touch the board, see [power switch](../notaus/mosfet_switch/#power-terminals). **Check the polarity before the first power-up.** Cover J13 with an insulating cap. The lugs of J13 and J26 must not touch
 - [ ] Print the assembly plan at 100 % and place real parts on it
 - [ ] NUCLEO: the USB plug passes over JP3. Check with the real parts that it clears the jumper cap
-- [ ] Keystone 3568 fuse holder: 15 A continuous, 20 mm maximum height
+- [ ] Fuse holder XFCN XF-508P-B-B: the datasheet says 15 to 30 A, LCSC lists 15 A. Check the temperature under load, 20 mm maximum height with the fuse fitted
 - [ ] Motor cable wiring: identify CAN-H and CAN-L
 - [ ] CAN cables to the motors: estimated from the CAD, 0.15 to 0.2 m to the abduction motors and 0.3 to 0.4 m to the hip and knee motors. The usual limit for a stub at 1 Mbit/s is 0.3 m. In a simulation, stubs up to 0.5 m still settled in time. Keep every cable below 0.5 m, twist CAN-H and CAN-L, and check the error counters. The motors are set to 500 kbit/s by default.
 

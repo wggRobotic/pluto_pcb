@@ -6,7 +6,7 @@ The 62 SMD parts and the two M4 terminals J13 and J26 (C481445) are fitted by th
 | Ref | Part | Per board | Buy |
 |---|---|---|---|
 | J1 to J12 | AMASS XT30PW-F, right-angle PCB socket | 12 | 14 |
-| F1 to F12 | Keystone 3568, mini blade fuse holder | 12 | 14 |
+| F1 to F12 | XFCN XF-508P-B-B, mini blade fuse holder (LCSC C19727305). Keystone 3568 also fits, rated for more current but about five times the price | 12 | 15 |
 | F1 to F12 | Mini blade fuse 15 A, at least 32 V | 12 | 20 |
 | F1 to F12 | Mini blade fuse 5 A, for first tests | 12 | 12 |
 | J101 to J112 | JST B02B-XASK-1, XA 2-pin header | 12 | 14 |
@@ -47,4 +47,4 @@ Do not fit J15 (LED eyes, JST B3B-XH-A) for now.
 | CANable V2.0 Pro | 1 |
 
 ## Check before buying in quantity
-Buy one Keystone 3568 and one XT30PW-F first and place them on the 1:1 assembly plan.
+Buy one XF-508P-B-B fuse holder and one XT30PW-F first and place them on the 1:1 assembly plan.

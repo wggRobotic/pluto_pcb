@@ -1,5 +1,5 @@
 ﻿Anzahl;Bezeichner;Wert;Footprint;Hinweis
-12;F10 F11 F12 F7 F8 F9 F4 F5 F6 F1 F2 F3;15 A;Fuse:Fuseholder_Blade_Mini_Keystone_3568;"Mini-Flachsicherung mit Halter; Halter auf 15 A Dauer und Bauhöhe prüfen"
+12;F10 F11 F12 F7 F8 F9 F4 F5 F6 F1 F2 F3;15 A;Fuse:Fuseholder_Blade_Mini_Keystone_3568;"Mini-Flachsicherung 15 A mit Halter XFCN XF-508P-B-B (LCSC C19727305); Keystone 3568 passt ebenfalls. Erwärmung unter Last prüfen"
 12;J10 J11 J12 J7 J8 J9 J4 J5 J6 J1 J2 J3;Motor Stromstecker;Connector_AMASS:AMASS_XT30PW-F_1x02_P2.50mm_Horizontal;XT30PW-F (Buchse), Pin 1 = Minus, Pin 2 = Plus
 12;J110 J111 J112 J107 J108 J109 J104 J105 J106 J101 J102 J103;Motor CANstecker;Connector_JST:JST_XA_B02B-XASK-1_1x02_P2.50mm_Vertical;JST XA, rastend, Pin 1 = CAN_H, Pin 2 = CAN_L
 12;R10 R11 R12 R7 R8 R9 R4 R5 R6 R1 R2 R3;10k;Resistor_SMD:R_0805_2012Metric;Vorwiderstand Kontroll-LED

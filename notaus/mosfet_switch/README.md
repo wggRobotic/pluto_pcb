@@ -2,7 +2,7 @@
 
 Draft. **Not built or tested yet.** The latch, the precharge and the start were simulated with simplified models. The controller values were calculated from the data sheets.
 
-This board switches the motor power of Pluto. It replaces the contactor and the control board of variants B and C. Since v0.2 it also supplies and protects the Jetson branch. New in v0.3: capacitor C10, so that a short bounce of the stop contact does not make the robot collapse. New in v0.4: a separate precharge path, because the MOSFETs could not handle the start pulse of the older versions. New in v0.5: screw connections instead of soldered power cables. New in v0.6: cheaper M4 terminals that JLCPCB has in stock, and no copper below the screw heads of the board.
+This board switches the motor power of Pluto. It needs no relay and no contactor. Since v0.2 it also supplies and protects the Jetson branch. New in v0.3: capacitor C10, so that a short bounce of the stop contact does not make the robot collapse. New in v0.4: a separate precharge path, because the MOSFETs could not handle the start pulse of the older versions. New in v0.5: screw connections instead of soldered power cables. New in v0.6: cheaper M4 terminals that JLCPCB has in stock, and no copper below the screw heads of the board.
 
 ![Wiring](doku/variant_d_mosfet.svg)
 
@@ -44,6 +44,12 @@ J1, J2 and J3 are the same part: M4 PCB terminal XFCN T44008 (C481445), rated 50
 6. The lugs must not touch other parts or the screws of the board. Use screws with a flat head next to J2.
 7. Cover J1 and J2 with an insulating cap.
 8. Check the screws after the first run and then before every competition. Measure the temperature of J1 and J2 after some minutes under load.
+
+## Wiring rules
+- Put F1 as close to the battery as possible. The wire before it is not protected.
+- Use 10 AWG for the 40 A path and 0.25 mm² for the buttons and J8.
+- Do not switch or fuse battery minus.
+- XT60 connectors are rated for about 30 A continuous. The 40 A fuse does not protect them against a long overload. Measure the real current and feel the connector temperature after the first runs.
 
 ## Ground connection
 Both boards get their ground from one common point directly at the battery minus (star point):
@@ -139,8 +145,8 @@ These pulses last about 5 ms. At 6 V the data sheet of the IPT007N06N allows abo
 U1 limits the power to about 290 W, which is about 12 A at 25 V, and switches off after about 0.15 ms. The worst case with all tolerances is about 700 W (28 A) for 0.25 ms. The data sheet allows about 13 A for 1 ms and 150 A for 0.1 ms at 25 V and 25 °C, which gives about 55 A for 0.25 ms. With a warm MOSFET about two thirds of that are left.
 
 ## Check before ordering
-1. Run ERC and DRC in KiCad.
-2. Check the rotation of every part in the JLCPCB preview, above all U1, Q1 to Q7 and D1 to D7.
+1. ERC and DRC in KiCad: done on 2027-01-01 with v0.6, 0 errors, 0 unconnected pads, only harmless warnings. Repeat them after every change. Do not update footprints or symbols from the library, this could change the checked board.
+2. Check the rotation of every part in the JLCPCB preview, above all U1, Q1 to Q7 and D1 to D7, and the position of the terminals J1 to J3.
 3. JLCPCB options: 1.6 mm, 2 oz copper, lead-free HASL, assembly of 2 boards, top side, "Confirm Parts Placement" yes, remove the edge rails before delivery.
 
 ## First power-up

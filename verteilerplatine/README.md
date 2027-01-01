@@ -26,7 +26,9 @@ Four 470 µF capacitors buffer the current peaks of the motors. Two TVS diodes (
 **Precharge:** connecting the battery directly to empty capacitors causes a spark and a high inrush current. The [electronic power switch](../notaus/mosfet_switch/) raises the voltage slowly, in about 0.05 to 0.3 s. Never connect the battery directly to J13.
 
 ### Emergency stop
-The emergency stop is outside the board and cuts its complete battery supply: motors, 5 V converter, fan and LED eyes. The Jetson branches off before it and keeps running. The NUCLEO also keeps running, because it is powered from the Jetson over USB.
+The emergency stop acts on the [power switch](../notaus/mosfet_switch/), outside this board, and cuts its complete battery supply: motors, 5 V converter, fan and LED eyes. The Jetson branch on the power switch is not affected, so the Jetson keeps running. The NUCLEO also keeps running, because it is powered from the Jetson over USB.
+
+A USB isolator sits between the Jetson and the NUCLEO. It must support USB high speed (480 Mbit/s) and pass enough current for the NUCLEO and the foot sensors, see [Jetson protection](../notaus/mosfet_switch/#jetson-protection).
 
 ### CAN
 Motors M7 to M12 are on bus A, and motors M1 to M6 are on bus B. On the board, each bus runs as a line from connector to connector. Jumpers join the two halves and switch the termination on or off, see [CAN jumper settings](#can-jumper-settings). D17 and D18 protect the bus lines against voltage spikes.
@@ -122,8 +124,8 @@ The motor outputs use both outer layers. At their narrowest point they are 3.4 m
 3. Check the preview: pin 1 of U1, Q1, D17 and D18 must be at the top left when the two board cutouts are on the left. The CPL file already contains the corrected rotation.
 
 ## Before the first order
-- [x] ERC in KiCad with v0.8: 0 errors, 25 harmless warnings
-- [ ] ERC in KiCad with v0.10 (only the power input changed)
+- [x] ERC in KiCad with v0.10 (2027-01-01): 0 errors, 25 harmless warnings
+- [x] DRC in KiCad with v0.10 (2027-01-01): 0 errors, 0 unconnected pads, 129 harmless warnings about libraries and silkscreen
 - [ ] Power terminals J13 and J26 (XFCN T44008, 50 A): ring lugs M4 for 4 to 6 mm², screw M4 × 6 with spring washer, about 0.8 Nm (our estimate). The screw must not touch the board, see [power switch](../notaus/mosfet_switch/#power-terminals). **Check the polarity before the first power-up.** Cover J13 with an insulating cap. The lugs of J13 and J26 must not touch
 - [ ] Print the assembly plan at 100 % and place real parts on it
 - [ ] Keystone 3568 fuse holder: 15 A continuous, 20 mm maximum height

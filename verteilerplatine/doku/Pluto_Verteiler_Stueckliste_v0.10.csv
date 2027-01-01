@@ -35,8 +35,8 @@
 1;C7;10u;Capacitor_SMD:C_0805_2012Metric;
 1;J23;I2C (IMU, Reserve);Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;
 2;R30 R31;4k7;Resistor_SMD:R_0805_2012Metric;I2C-Pullup
-1;J24;Reserve;Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical;UART und D2
-1;J25;Freie Pins;Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical;D10 D6 D12 D13 A4 A5 3V3 GND, nur 3,3 V
+1;J24;Reserve;Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical;Buchsenleiste 1x5 bestücken, UART und D2
+1;J25;Freie Pins;Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical;Buchsenleiste 2x4 bestücken, D10 D6 D12 D13 A4 A5 3V3 GND, nur 3,3 V
 1;R22;100k;Resistor_SMD:R_0805_2012Metric;Teiler 11:1
 1;R23;10k;Resistor_SMD:R_0805_2012Metric;25,2 V ergeben 2,29 V
 1;C8;100n;Capacitor_SMD:C_0805_2012Metric;

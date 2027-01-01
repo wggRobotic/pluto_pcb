@@ -10,6 +10,12 @@ This board is the electrical centre of the robot dog Pluto. It sits next to the 
 
 The Jetson controls the motors directly over CAN. The microcontroller is not involved in motor control, so the motors can be tested without it.
 
+![3D view of the assembled board](doku/board_3d_v0.10.png)
+
+The XT30 and XA connectors, the NUCLEO, the 5 V converter and the fuses are simplified models. J15 is not fitted.
+
+The same view [straight from above](doku/board_3d_top_v0.10.png), and the bare board with all part numbers:
+
 ![Top view of the board](doku/platine_v0.10.png)
 
 **Parts to buy:** see [PARTS.md](PARTS.md).
@@ -62,10 +68,12 @@ A Pololu D36V6F5 module makes 5 V with up to 600 mA for the fan and LED eyes. Q1
 | J15, JST XH | 5 V, data, GND (LED eyes, do not fit for now) |
 | J16, JST XH | 5 V, switched minus (fan) |
 | J23, JST XH | 3.3 V, GND, SDA, SCL |
-| J24, pin header | 3.3 V, GND, TX, RX, D2 |
-| J25, 2 × 4 pin header | D10, D6, D12, D13, A4, A5, 3.3 V, GND |
+| J24, 1 × 5 female header | 3.3 V, GND, TX, RX, D2 |
+| J25, 2 × 4 female header | D10, D6, D12, D13, A4, A5, 3.3 V, GND |
 
 **Warning:** J15 carries 5 V and uses the same type of connector as the foot sensors. Connect only 3.3 V signals to J23, J24 and J25.
+
+J24 and J25 are female headers, because 3.3 V lies right next to GND there. Bare pins could be shorted easily. The KiCad files still use the pin header footprint, the holes are the same. Female headers do not lock, so secure the cables against vibration.
 
 ## NUCLEO pin map
 | Function | Arduino name | STM32 pin | Where |
@@ -128,6 +136,7 @@ The motor outputs use both outer layers. At their narrowest point they are 3.4 m
 - [x] DRC in KiCad with v0.10 (2027-01-01): 0 errors, 0 unconnected pads, 129 harmless warnings about libraries and silkscreen
 - [ ] Power terminals J13 and J26 (XFCN T44008, 50 A): ring lugs M4 for 4 to 6 mm², screw M4 × 6 with spring washer, about 0.8 Nm (our estimate). The screw must not touch the board, see [power switch](../notaus/mosfet_switch/#power-terminals). **Check the polarity before the first power-up.** Cover J13 with an insulating cap. The lugs of J13 and J26 must not touch
 - [ ] Print the assembly plan at 100 % and place real parts on it
+- [ ] NUCLEO: the USB plug passes over JP3. Check with the real parts that it clears the jumper cap
 - [ ] Keystone 3568 fuse holder: 15 A continuous, 20 mm maximum height
 - [ ] Motor cable wiring: identify CAN-H and CAN-L
 - [ ] CAN cables to the motors: estimated from the CAD, 0.15 to 0.2 m to the abduction motors and 0.3 to 0.4 m to the hip and knee motors. The usual limit for a stub at 1 Mbit/s is 0.3 m. In a simulation, stubs up to 0.5 m still settled in time. Keep every cable below 0.5 m, twist CAN-H and CAN-L, and check the error counters. The motors are set to 500 kbit/s by default.

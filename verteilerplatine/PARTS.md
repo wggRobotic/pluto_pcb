@@ -19,7 +19,9 @@ The 62 SMD parts and the two M4 terminals J13 and J26 (C481445) are fitted by th
 | J14 | Pololu D36V6F5, 5 V converter, solder it directly without a socket | 1 | 2 |
 | U2, U3 | Female header 1 × 15, 2.54 mm | 2 | 2 |
 | U2, U3 | NUCLEO-G431KB | 1 | 1 |
-| JP1 to JP6, J24, J25 | Male pin header, 2.54 mm: 6 × (1 × 2), 1 × 5, 2 × 4 | 25 pins | 1 strip 1 × 40 |
+| J24 | Female header 1 × 5, 2.54 mm | 1 | 2 |
+| J25 | Female header 2 × 4, 2.54 mm | 1 | 2 |
+| JP1 to JP6 | Male pin header 1 × 2, 2.54 mm | 6 | 1 strip 1 × 40 |
 | JP1 to JP6 | Jumper caps, 2.54 mm | up to 6 | 10 |
 
 Do not fit J15 (LED eyes, JST B3B-XH-A) for now.
@@ -33,6 +35,7 @@ Do not fit J15 (LED eyes, JST B3B-XH-A) for now.
 | J19 to J22 | JST XHP-3 housing | 4 |
 | J16, J23 | JST XHP-2 and XHP-4 housing | 1 each |
 | J16, J19 to J23 | JST XH crimp contacts, matching the wire gauge | 18, plus spares |
+| J24, J25 | Cables with male 2.54 mm pins | as needed |
 | J13, J26 | 10 AWG silicone cable with M4 ring lugs (4 to 6 mm²) and two M4 × 6 screws with spring washers: J13 red to J2 of the power switch, J26 black to battery minus | 1 pair |
 | Mounting | M3 screws | 9 |
 
